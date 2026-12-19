@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Grupo VeXora Guatemala. Recargas de videojuegos, telefonía, chipeo de consolas y suscripciones de entretenimiento como Netflix y Spotify.">
+<title>Grupo VeXora Guatemala | Gaming & Tecnología</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --violeta: #842bdb;
+    --azul: #54d7ff;
+    --negro: #090910;
+    --plata: #c5c9d2;
+    --dorado: #e7bd61;
+    --fondo: #10101a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--negro);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9,9,16,.96);
+    border-bottom: 1px solid #842bdb55;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    color: white;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--azul);
+}
+
+.logo img {
+    max-height: 55px;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+nav a {
+    color: var(--plata);
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--azul);
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    background:
+    linear-gradient(90deg,rgba(9,9,16,.97),rgba(20,10,40,.75)),
+    url('banner-veXora.jpg') center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    color: var(--dorado);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--azul);
+    text-shadow: 0 0 25px #54d7ff55;
+}
+
+.hero p {
+    color: var(--plata);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 580px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(100deg,var(--violeta),#5721a3);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 30px;
+    font-weight: 600;
+    transition: .3s;
+    box-shadow: 0 0 20px #842bdb55;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(100deg,#54d7ff,#842bdb);
+}
+
+section {
+    padding: 85px 9%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px,4vw,34px);
+}
+
+.section-title span {
+    color: var(--azul);
+}
+
+.section-title p {
+    color: var(--plata);
+    margin-top: 12px;
+}
+
+.about {
+    background: #11111b;
+    text-align: center;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    color: var(--plata);
+    line-height: 2;
+}
+
+.about-content strong {
+    color: var(--dorado);
+}
+
+.services {
+    background: var(--negro);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: linear-gradient(145deg,#191526,#10101a);
+    border: 1px solid #842bdb55;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--azul);
+    box-shadow: 0 10px 35px #54d7ff20;
+}
+
+.service-icon {
+    font-size: 43px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: var(--azul);
+}
+
+.service-card p {
+    color: var(--plata);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.advantages {
+    background: linear-gradient(120deg,#201034,#101b2a);
+    text-align: center;
+}
+
+.advantages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 25px;
+}
+
+.advantage h3 {
+    color: var(--dorado);
+    margin-bottom: 10px;
+}
+
+.advantage p {
+    color: var(--plata);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact {
+    text-align: center;
+    background: #11111b;
+}
+
+.contact p {
+    color: var(--plata);
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #07070c;
+    border-top: 1px solid #842bdb55;
+    color: #888;
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--dorado);
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 500px;
+        padding: 55px 7%;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+    <a href="#inicio" class="logo">
+        <!-- COLOCA AQUÍ TU LOGO -->
+        <img src="logo-veXora.png" alt="Grupo VeXora Guatemala">
+    </a>
+
+    <nav>
+        <a href="#inicio">INICIO</a>
+        <a href="#nosotros">NOSOTROS</a>
+        <a href="#servicios">SERVICIOS</a>
+        <a href="#ventajas">VENTAJAS</a>
+        <a href="#contacto">CONTACTO</a>
+    </nav>
+</header>
+
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+    <div class="hero-content">
+
+        <div class="tag">
+            GAMING • TECNOLOGÍA • ENTRETENIMIENTO
+        </div>
+
+        <h1>
+            BIENVENIDO A<br>
+            <span>GRUPO VEXORA</span>
+        </h1>
+
+        <p>
+            Tu mundo digital comienza aquí. Somos tu aliado en
+            recargas de videojuegos, telefonía, chipeo de consolas
+            y suscripciones de entretenimiento digital.
+            Calidad, confianza y precios competitivos en un solo lugar.
+        </p>
+
+        <a href="#servicios" class="btn">
+            DESCUBRE NUESTROS SERVICIOS
+        </a>
+
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="about" id="nosotros">
+
+    <div class="section-title">
+        <h2>¿QUIÉNES <span>SOMOS?</span></h2>
+        <p>Conectamos tu pasión con la tecnología.</p>
+    </div>
+
+    <div class="about-content">
+        <p>
+            <strong>Grupo VeXora Guatemala</strong> es una empresa
+            enfocada en brindar soluciones digitales, tecnológicas
+            y de entretenimiento para gamers y usuarios en general.
+
+            Nos especializamos en recargas para videojuegos,
+            servicios de telefonía, modificaciones técnicas de
+            consolas y venta de suscripciones de entretenimiento
+            digital como Netflix y Spotify.
+
+            Nuestro compromiso es ofrecer variedad, atención
+            personalizada y <strong>precios altamente competitivos
+            en el mercado</strong>.
+
+            En VeXora trabajamos para que disfrutes más,
+            te conectes mejor y tengas todo lo que necesitas
+            en un solo lugar.
+        </p>
+    </div>
+
+</section>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+
+    <div class="section-title">
+        <h2>NUESTROS <span>SERVICIOS</span></h2>
+        <p>Todo lo que necesitas en un solo lugar.</p>
+    </div>
+
+    <div class="service-grid">
+
+        <!-- VIDEOJUEGOS -->
+        <div class="service-card">
+            <div class="service-icon">🎮</div>
+            <h3>RECARGAS GAMER</h3>
+            <p>
+                Recargas y monedas virtuales para tus videojuegos
+                favoritos. Mantente equipado y disfruta de tu
+                experiencia gaming.
+            </p>
+        </div>
+
+        <!-- TELEFONIA -->
+        <div class="service-card">
+            <div class="service-icon">📱</div>
+            <h3>RECARGAS TELEFÓNICAS</h3>
+            <p>
+                Servicios de recargas para telefonía.
+                Mantente comunicado y conectado cuando más
+                lo necesitas.
+            </p>
+        </div>
+
+        <!-- CHIPEO -->
+        <div class="service-card">
+            <div class="service-icon">🕹️</div>
+            <h3>CHIPEO DE CONSOLAS</h3>
+            <p>
+                Servicios técnicos de modificación y chipeo
+                de consolas compatibles. Consulta disponibilidad
+                para tu modelo.
+            </p>
+        </div>
+
+        <!-- NETFLIX -->
+        <div class="service-card">
+            <div class="service-icon">🎬</div>
+            <h3>NETFLIX</h3>
+            <p>
+                Disfruta de películas, series, documentales
+                y contenido de entretenimiento con nuestras
+                opciones de suscripción Netflix.
+            </p>
+        </div>
+
+        <!-- SPOTIFY -->
+        <div class="service-card">
+            <div class="service-icon">🎧</div>
+            <h3>SPOTIFY PREMIUM</h3>
+            <p>
+                Lleva tu música favorita a todas partes.
+                Disfruta de Spotify Premium y vive una
+                experiencia musical sin interrupciones.
+            </p>
+        </div>
+
+        <!-- SOLUCIONES DIGITALES -->
+        <div class="service-card">
+            <div class="service-icon">💎</div>
+            <h3>SOLUCIONES DIGITALES</h3>
+            <p>
+                Encuentra soluciones tecnológicas y servicios
+                digitales pensados para tus necesidades.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- VENTAJAS -->
+<section class="advantages" id="ventajas">
+
+    <div class="section-title">
+        <h2>¿POR QUÉ ELEGIR <span>VEXORA?</span></h2>
+        <p>Mucho más que un servicio, una experiencia.</p>
+    </div>
+
+    <div class="advantages-grid">
+
+        <div class="advantage">
+            <h3>💰 Mejores precios</h3>
+            <p>
+                Precios competitivos para aprovechar
+                al máximo tu dinero.
+            </p>
+        </div>
+
+        <div class="advantage">
+            <h3>⚡ Atención ágil</h3>
+            <p>
+                Buscamos brindarte una atención rápida
+                y eficiente.
+            </p>
+        </div>
+
+        <div class="advantage">
+            <h3>🛡️ Confianza</h3>
+            <p>
+                Comprometidos con la satisfacción
+                de nuestros clientes.
+            </p>
+        </div>
+
+        <div class="advantage">
+            <h3>🚀 Variedad</h3>
+            <p>
+                Gaming, telefonía, streaming y tecnología
+                en un mismo lugar.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+
+    <div class="section-title">
+        <h2>¡CONECTA CON <span>VEXORA!</span></h2>
+        <p>¿Necesitas una recarga, suscripción o servicio para tu consola?</p>
+    </div>
+
+    <p>
+        Estamos listos para atenderte.
+        Escríbenos y descubre todo lo que
+        Grupo VeXora Guatemala tiene para ofrecerte.
+    </p>
+
+    <!-- CAMBIA EL NUMERO POR TU WHATSAPP -->
+    <a href="https://wa.me/50200000000"
+       class="btn"
+       target="_blank"
+       rel="noopener noreferrer">
+        CONTACTAR POR WHATSAPP
+    </a>
+
+</section>
+
+<!-- PIE DE PAGINA -->
+<footer>
+    <p>
+        © 2026 <span>GRUPO VEXORA GUATEMALA</span>.
+        Todos los derechos reservados.
+    </p>
+
+    <p>
+        Gaming • Tecnología • Conectividad • Entretenimiento
+    </p>
+</footer>
+
+</body>
+</html>
